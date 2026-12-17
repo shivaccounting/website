@@ -11,8 +11,8 @@ What is in this folder
 
 Where your site lives today
 - shivaccounting.com points to Vercel (IP 216.198.79.1). DNS is managed at Hostinger.
-- Your email uses Microsoft 365 (MX record -> mail.protection.outlook.com).
-- Do NOT change or delete MX, TXT, CNAME "autodiscover" or other Microsoft records at Hostinger.
+- Your email uses Google Workspace.
+- Do NOT change or delete the MX, TXT (SPF/DKIM/DMARC) or other Google records at Hostinger.
 
 OPTION A (recommended) — replace the site on Vercel. No DNS changes.
 1. Log in at vercel.com with the account that hosts the current site.
@@ -37,12 +37,13 @@ OPTION B — host on Hostinger instead (only if you want to leave Vercel)
 2. Upload all files from this folder (show hidden files so .htaccess is included).
 3. Hostinger -> Domains -> DNS: change ONLY the A record for "@" to your
    hosting plan's IP, and make "www" a CNAME to shivaccounting.com.
-   Leave every Microsoft 365 record exactly as it is.
+   Leave every Google Workspace email record exactly as it is.
 4. Enable the free SSL certificate in hPanel. Allow up to a few hours for DNS.
 
 After it is live
-- Contact form: the first time someone submits it, FormSubmit sends a one-time
-  activation email to info@shivaccounting.com. Click "Activate" in that email,
-  otherwise you will not receive enquiries. Send yourself a test first.
+- Contact form: the contact page embeds a Google Form. Responses are saved in
+  Google Forms (Responses tab). To get an email for each enquiry, open the form
+  -> Responses -> three dots -> "Get email notifications for new responses".
+  Send yourself a test first.
 - Google Search Console: add the site and submit https://www.shivaccounting.com/sitemap.xml
 - Calendly, LinkedIn and email links are already set.
