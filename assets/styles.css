@@ -284,3 +284,5 @@ legend{font-size:15px;font-weight:700;margin-bottom:10px}
 a.svc:hover,.plan:hover{transform:translateY(-6px);box-shadow:0 24px 48px -28px rgba(11,59,44,.55)}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}.logo-card,.svc,.plan{transition:none}}
 @media (max-width:720px){.logo-card{padding:16px;height:112px}.logo-card .mk{font-size:19px;gap:8px}.logo-card .mk img{height:28px;width:28px}}
+
+.gform iframe{display:block;width:100%;min-height:1654px;border:0;border-radius:14px;background:#fff}
