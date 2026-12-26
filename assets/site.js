@@ -5,10 +5,51 @@
 
   /* mobile menu */
   var b = document.querySelector('.menu-btn'), m = document.getElementById('mobile-menu');
-  if (b && m) b.addEventListener('click', function () {
-    var o = m.classList.toggle('open');
+  function setMenu(o) {
+    m.classList.toggle('open', o);
     b.setAttribute('aria-expanded', o ? 'true' : 'false');
     b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+  }
+  if (b && m) {
+    b.addEventListener('click', function () { setMenu(!m.classList.contains('open')); });
+    /* links to a section of the current page don't reload it, so close the menu */
+    m.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  }
+
+  /* services dropdown: opens on hover with a mouse, on click with touch or keyboard */
+  var subs = Array.prototype.slice.call(document.querySelectorAll('.has-sub'));
+  function setSub(el, o) {
+    clearTimeout(el._t);
+    el.classList.toggle('open', o);
+    el.querySelector('.sub-toggle').setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (!o) el.querySelectorAll('.has-sub.open').forEach(function (c) { setSub(c, false); });
+  }
+  subs.forEach(function (el) {
+    var btn = el.querySelector('.sub-toggle'), desktop = !!el.closest('.nav-links'), mouse = false;
+    btn.addEventListener('pointerdown', function (e) { mouse = e.pointerType === 'mouse'; });
+    btn.addEventListener('click', function (e) {
+      /* with a mouse the hover has already opened it; detail is 0 for a keyboard click */
+      setSub(el, desktop && mouse && e.detail > 0 ? true : !el.classList.contains('open'));
+    });
+    if (!desktop) return;
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') setSub(el, true); });
+    el.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { setSub(el, false); }, 220);
+    });
+    el.addEventListener('focusout', function (e) { if (e.relatedTarget && !el.contains(e.relatedTarget)) setSub(el, false); });
+    el.addEventListener('click', function (e) { if (e.target.closest('.submenu a')) setSub(el, false); });
+  });
+  document.addEventListener('click', function (e) {
+    subs.forEach(function (el) { if (el.closest('.nav-links') && !el.contains(e.target)) setSub(el, false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = subs.filter(function (el) { return el.closest('.nav-links') && el.classList.contains('open'); }).pop();
+    if (!open) return;
+    if (open.contains(document.activeElement)) open.querySelector('.sub-toggle').focus();
+    setSub(open, false);
   });
   var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 

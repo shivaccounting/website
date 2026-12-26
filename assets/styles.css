@@ -11,7 +11,7 @@
   --r-lg:clamp(24px,2.6vw,36px); --r-md:clamp(20px,2.2vw,32px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--body);background:var(--cream);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -61,6 +61,25 @@ p{margin:0}
 .nav-links{display:flex;gap:34px;font-weight:500;font-size:16px}
 .nav-links a{padding:8px 0;border-bottom:2px solid transparent}
 .nav-links a:hover,.nav-links a[aria-current=page]{border-color:var(--accent)}
+/* services dropdown (shared by desktop nav and mobile menu) */
+.has-sub{position:relative}
+.sub-toggle{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.sub-toggle svg{width:16px;height:16px;flex-shrink:0;transition:transform .2s ease}
+.submenu{display:none;list-style:none;margin:0;padding:0}
+.has-sub.open > .submenu{display:block}
+@media (min-width:1101px){
+  .nav-services{display:flex;align-items:center}
+  .nav-services > .sub-toggle{width:28px;height:36px;margin-right:-10px}
+  .nav-services.open > .sub-toggle svg{transform:rotate(180deg)}
+  .nav-links .submenu{position:absolute;z-index:60;width:270px;padding:10px;background:var(--white);color:var(--ink);border-radius:18px;box-shadow:0 18px 48px rgba(18,33,27,.24)}
+  .nav-services > .submenu{top:calc(100% + 14px);left:-20px}
+  .nav-services > .submenu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .submenu .has-sub > .submenu{top:-10px;left:calc(100% + 16px);width:310px}
+  .submenu .has-sub > .submenu::before{content:"";position:absolute;top:0;bottom:0;left:-18px;width:18px}
+  .nav-links .submenu a,.submenu .sub-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;padding:12px 14px;border:0;border-radius:10px;text-align:left;line-height:1.35}
+  .nav-links .submenu a:hover,.submenu .sub-toggle:hover,.submenu .has-sub.open > .sub-toggle{background:var(--cream);color:var(--green)}
+  .submenu .sub-toggle svg{transform:rotate(-90deg)}
+}
 .nav-cta{display:flex;align-items:center;gap:20px;font-size:15px}
 .nav-cta .btn{min-height:48px;padding:0 22px;font-size:16px}
 .menu-btn{display:none;width:48px;height:48px;border-radius:14px;border:0;background:var(--green-2);color:var(--cream);align-items:center;justify-content:center;cursor:pointer}
@@ -69,8 +88,17 @@ p{margin:0}
   .nav-links,.nav-cta .phone{display:none}
   .menu-btn{display:inline-flex}
   .nav-cta .btn{display:none}
-  .mobile-menu.open{display:block;border-top:1px solid #2E5A49;padding:12px var(--gutter) 28px}
+  .mobile-menu.open{display:block;border-top:1px solid #2E5A49;padding:12px var(--gutter) 28px;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto}
   .mobile-menu a{display:block;padding:14px 0;font-size:20px;font-weight:700;font-family:var(--display);border-bottom:1px solid #2E5A49}
+  .mobile-menu .nav-services{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #2E5A49}
+  .mobile-menu .nav-services a{border-bottom:0}
+  .mobile-menu .nav-services > .sub-toggle{width:56px}
+  .mobile-menu .sub-toggle svg{width:22px;height:22px}
+  .mobile-menu .has-sub.open > .sub-toggle svg{transform:rotate(180deg)}
+  .mobile-menu .submenu{grid-column:1/-1;padding:0 0 12px 16px}
+  .mobile-menu .submenu a,.mobile-menu .submenu .sub-toggle{padding:12px 0;font-family:var(--body);font-size:17px;font-weight:500}
+  .mobile-menu .submenu .sub-toggle{width:100%;justify-content:space-between;padding-right:17px}
+  .mobile-menu .submenu .submenu{padding:0 0 4px 16px;border-left:2px solid var(--green-2)}
   .mobile-menu .btn{margin-top:20px;width:100%;font-family:var(--body);border-bottom:0}
 }
 @media (max-width:420px){.brand span{display:none}}
@@ -223,7 +251,7 @@ legend{font-size:15px;font-weight:700;margin-bottom:10px}
 .role .icon{width:52px;height:52px;border-radius:16px;background:var(--green)}
 .role .icon svg{width:26px;height:26px}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.sub-toggle svg{transition:none}}
 
 /* ---------- software logos ---------- */
 .sw-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto clamp(32px,4vw,48px)}
